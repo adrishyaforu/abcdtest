@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haat: shop Nepali local brands</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7fb;--card:#fff;--ink:#003893;--mute:#5d5c7a;--line:#dcdce8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#100f26;--card:#1b1a38;--ink:#f1f0fa;--mute:#aaa9c6;--line:#32315a}}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+.wrap{max-width:1140px;margin:auto;padding:0 20px}a{color:inherit}
+.bar{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding-block:16px}.logo{font-size:1.6rem;font-weight:800;margin-right:auto}
+button,input,select{font:inherit;color:inherit}input,select{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:9px 12px;min-width:0}
+button{cursor:pointer;border:0;border-radius:4px;padding:9px 16px;background:#dc143c;color:#fff;font-weight:600}button:disabled{opacity:.4;cursor:default}
+.alt{background:none;color:var(--ink);border:1px solid var(--line)}
+.dhaka{height:14px;background:#dc143c;border-block:4px solid #003893;box-sizing:content-box}
+h1{font-size:clamp(2.4rem,7vw,5rem);max-width:13ch;margin:56px 0}h2{margin:36px 0 16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:28px 20px}
+.pic{width:100%;aspect-ratio:4/4.2;object-fit:cover;border-radius:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.out{color:#e0315c}.low{color:#c98200}.ok,small{color:var(--mute)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:10px}
+dialog{margin:0 0 0 auto;height:100%;max-height:100%;width:min(420px,100%);border:0;padding:24px;background:var(--card);color:var(--ink)}
+dialog input{width:100%;margin-top:10px}footer{padding:48px 20px;color:var(--mute)}
+.logo{display:flex;gap:10px;align-items:center;color:#dc143c}.brand{color:#dc143c;font-weight:600;text-transform:none;display:block;margin-top:10px;font-size:1.05rem}h2{border-left:8px solid #dc143c;padding-left:12px}.pic{border:4px solid #003893}
+.hero{background:#dc143c;color:#fff;padding:56px 40px;margin:32px 0;border:8px solid #003893;clip-path:polygon(0 0,100% 0,calc(100% - 48px) 50%,100% 100%,0 100%)}.hero h1{margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.cta{display:inline-block;background:#fff;color:#003893;padding:11px 20px;border-radius:4px;font-weight:600;text-decoration:none}.hero p{max-width:50ch;margin:14px 0 20px}details{margin-bottom:8px}summary{cursor:pointer;font-weight:600}
+</style>
+</head>
+<body>
+<header class="wrap bar"><span class="logo"><svg viewBox="0 0 100 122" width="26" height="32" aria-hidden="true"><path d="M4 4L94 61H42L94 118H4Z" fill="#dc143c" stroke="#003893" stroke-width="7"/><path d="M17 36a15 15 0 0 0 30 0q-15 14-30 0z" fill="#fff"/><circle cx="32" cy="37" r="6" fill="#fff"/><path d="M32 74l5 10 11-4-4 11 10 5-10 5 4 11-11-4-5 10-5-10-11 4 4-11-10-5 10-5-4-11 11 4z" fill="#fff"/></svg>Haat</span><a href="seller.html">Sell on Haat</a><button id="open">Cart (<span id="count">0</span>)</button></header>
+<div class="dhaka"></div>
+<main class="wrap">
+<div class="hero"><h1>Wear it. Taste it. Gift it. Made in Nepal.</h1><p>Discover Ilam tea, Palpa Dhaka, Himalayan honey and handmade craft. Every order puts a Nepali brand in your home.</p><a class="cta" href="#shop">Shop local favourites</a></div>
+<div class="cards">
+<div class="box"><h3>Know your maker</h3><p>See the brand and hometown behind every product before you buy.</p></div>
+<div class="box"><h3>Pay when it arrives</h3><p>Order with cash on delivery. No card needed.</p></div>
+<div class="box"><h3>No sold-out surprises</h3><p>Stock is shown on every product, so you know what is ready to order.</p></div>
+</div>
+<h2 id="shop">Find your next local favourite</h2>
+<div class="tools" id="brands" aria-label="Shop by brand"></div>
+<div class="tools">
+<input id="q" type="search" placeholder="Search products or brands" aria-label="Search">
+<select id="cat" aria-label="Category"><option value="">All categories</option></select>
+<select id="sort" aria-label="Sort"><option value="">Featured</option><option value="1">Price: low to high</option><option value="-1">Price: high to low</option></select>
+<label><input id="avail" type="checkbox"> In stock only</label>
+</div>
+<div class="grid" id="grid"></div>
+<h2>Gifts with a story</h2><p>Dashain, Tihar or a friend flying abroad: pair a pashmina shawl with Ilam tea, or a Lokta journal with wild honey. Give something that could only come from here.</p>
+<h2>Order in three steps</h2><div class="cards"><div class="box"><b>1. Pick your favourites</b><p>Add them to your cart.</p></div><div class="box"><b>2. Tell us where</b><p>Enter your name, phone and address.</p></div><div class="box"><b>3. Confirm and receive</b><p>Send the order on WhatsApp, then pay on delivery.</p></div></div>
+<h2>Questions</h2><details><summary>How do I pay?</summary><p>Cash on delivery.</p></details><details><summary>When will my order arrive?</summary><p>We confirm the delivery time and any charge with you on WhatsApp.</p></details><details><summary>Can I change my cart?</summary><p>Yes. Open the cart to add, reduce or remove items before ordering.</p></details>
+<div class="hero"><h2 style="border:0;padding:0;margin:0">Your brand deserves a bigger market</h2><p>Put your products, price and story in front of shoppers looking for Nepali-made.</p><a class="cta" href="seller.html">Start selling</a></div>
+<h2>Your orders</h2><div id="mine"></div>
+</main>
+<footer class="wrap">Haat: proudly showcasing Nepali-made. Demo store with sample brands and products.</footer>
+<dialog id="dlg">
+<div class="row"><h3>Your cart</h3><button class="alt" id="close">Close</button></div>
+<div id="lines"></div>
+<form id="order">
+<input name="n" placeholder="Your name" aria-label="Your name" required>
+<input name="ph" type="tel" placeholder="Phone" aria-label="Phone" required>
+<input name="a" placeholder="Delivery address" aria-label="Delivery address" required>
+<div class="row"><button>Place order (cash on delivery)</button></div>
+</form>
+<p id="done" role="status"></p>
+</dialog>
+<script>
+const WHATSAPP = "97798XXXXXXXX"; // your number with country code, no +
+const CATS = ["Clothing","Food","Craft","Care"];
+const ART = {
+ topi:'<path d="M45 140Q55 55 125 65Q160 75 158 140Z" fill="#fff"/><path d="M45 140h113v18H45z" fill="#f2a81d"/><path d="M60 140l20-45 20 45 20-50 20 50" stroke="#b3123f" stroke-width="7" fill="none"/>',
+ tea:'<path d="M60 55h80l8 110H52z" fill="#fff"/><path d="M60 40h80v18H60z" fill="#f2a81d"/><path d="M100 140Q60 110 100 80Q140 110 100 140zM100 85v55" fill="#2f6b4f" stroke="#fff" stroke-width="2"/>',
+ shawl:'<path d="M45 40h110v125H45z" fill="#fff"/><path d="M45 65h110M45 90h110M45 135h110" stroke="#f2a81d" stroke-width="9"/><path d="M50 165v20m16-20v20m16-20v20m16-20v20m16-20v20m16-20v20m16-20v20" stroke="#fff" stroke-width="4"/>',
+ journal:'<path d="M55 35h95v135H55z" fill="#f4e3bd"/><path d="M55 35h18v135H55z" fill="#7a4a16"/><circle cx="112" cy="90" r="22" fill="none" stroke="#b3123f" stroke-width="5"/>',
+ honey:'<rect x="55" y="70" width="90" height="100" rx="18" fill="#f2a81d"/><rect x="65" y="45" width="70" height="28" fill="#fff"/><path d="M100 95l24 14v28l-24 14-24-14v-28z" fill="#fff"/>',
+ bag:'<path d="M75 65V45h50v20" stroke="#fff" stroke-width="9" fill="none"/><rect x="48" y="62" width="104" height="112" rx="26" fill="#d9c9a0"/><rect x="65" y="112" width="70" height="45" rx="8" fill="#8a7446"/>',
+ soap:'<rect x="40" y="85" width="120" height="75" rx="30" fill="#fff"/><path d="M100 140q-30-20 0-40q30 20 0 40z" fill="#2f6b4f"/><circle cx="62" cy="62" r="13" fill="#fff" opacity=".6"/><circle cx="135" cy="48" r="20" fill="#fff" opacity=".4"/>',
+ spice:'<path d="M55 80q45-25 90 0l10 90H45z" fill="#d9c9a0"/><path d="M70 75q30 12 60 0" stroke="#7a2e2e" stroke-width="8" fill="none"/><g fill="#7a2e2e"><circle cx="85" cy="120" r="11"/><circle cx="115" cy="115" r="11"/><circle cx="102" cy="142" r="11"/></g>'
+};
+const COLOR = {topi:"#b3123f",tea:"#2f6b4f",shawl:"#5b3a86",journal:"#a9650a",honey:"#8a4b12",bag:"#3d4a6b",soap:"#1f6f78",spice:"#7a2e2e"};
+const SEED = [
+["Dhaka topi","Palpali Dhaka","Palpa","Clothing",650,25,"topi"],
+["Orthodox black tea, 200 g","Kanyam Leaf","Ilam","Food",480,40,"tea"],
+["Pashmina shawl","Himal Loom","Kathmandu","Clothing",4200,3,"shawl"],
+["Lokta paper journal","Lokta Ghar","Bhaktapur","Craft",550,18,"journal"],
+["Wild cliff honey, 500 g","Lamjung Harvest","Lamjung","Food",1200,0,"honey"],
+["Hemp backpack","Sisnu & Co","Pokhara","Craft",2400,7,"bag"],
+["Himalayan herb soap","Jadibuti","Jumla","Care",220,60,"soap"],
+["Timur pepper, 100 g","Pahad Pantry","Dhankuta","Food",260,4,"spice"],
+["Dhaka stole","Palpali Dhaka","Palpa","Clothing",1350,14,"shawl"],
+["Silver tips tea, 50 g","Kanyam Leaf","Ilam","Food",900,9,"tea"],
+["Yak wool cap","Himal Loom","Kathmandu","Clothing",850,22,"topi"],
+["Lokta gift notebook set","Lokta Ghar","Bhaktapur","Craft",990,12,"journal"],
+["Mustard flower honey, 250 g","Lamjung Harvest","Lamjung","Food",520,30,"honey"],
+["Hemp tote bag","Sisnu & Co","Pokhara","Craft",1100,5,"bag"],
+["Chiuri butter soap","Jadibuti","Jumla","Care",280,35,"soap"],
+["Gundruk, 200 g","Pahad Pantry","Dhankuta","Food",180,45,"spice"]
+].map(([name,brand,town,cat,price,stock,art],i)=>({id:i+1,name,brand,town,cat,price,stock,art,photo:""}));
+const mem = {}; let warned = false;
+const load = (k,d) => { let v = mem[k]; try { v = localStorage.getItem("haat3_"+k) ?? v; } catch {} try { return JSON.parse(v) ?? d; } catch { return d; } };
+const save = (k,v) => { mem[k] = JSON.stringify(v); try { localStorage.setItem("haat3_"+k, mem[k]); } catch { if (!warned) { warned = true; console.warn("Changes can't be saved in this browser."); } } };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";");
+const rs = n => "Rs " + n.toLocaleString("en-IN");
+const pic = p => p.photo ? `<img class="pic" src="${esc(p.photo)}" alt="${esc(p.name)}">`
+ : `<svg class="pic" viewBox="0 0 200 210" role="img" aria-label="${esc(p.name)}" style="background:${COLOR[p.art]}">${ART[p.art]}</svg>`;
+const stockText = n => n<1 ? '<b class="out">Out of stock</b>' : n<=5 ? `<b class="low">Only ${n} left</b>` : `<span class="ok">Available: ${n}</span>`;
+let brand = "", products, orders, cart = load("cart",{});
+const find = id => products.find(p => p.id == id);
+CATS.forEach(c => $("cat").add(new Option(c)));
+function render() {
+  products = load("products",SEED); orders = load("orders",[]);
+  for (const id in cart) { const s = find(id)?.stock || 0; cart[id] = Math.min(cart[id], s); if (!cart[id]) delete cart[id]; }
+  save("cart",cart);
+  const q = $("q").value.toLowerCase(), d = +$("sort").value;
+  $("brands").innerHTML = ["", ...new Set(products.map(p => p.brand))].map(b => `<button class="${b === brand ? "" : "alt"}" data-brand="${esc(b)}" aria-pressed="${b === brand}">${esc(b) || "All brands"}</button>`).join("");
+  const list = products.filter(p => (!brand || p.brand === brand) && (!$("cat").value || p.cat === $("cat").value) && (!$("avail").checked || p.stock > 0) && (p.name+p.brand+p.town).toLowerCase().includes(q));
+  if (d) list.sort((a,b) => d*(a.price-b.price));
+  $("grid").innerHTML = list.map(p => `<article>${pic(p)}<span class="brand">${esc(p.brand)}</span><h3>${esc(p.name)}</h3><small>Made in ${esc(p.town)}</small>
+  <div>${stockText(p.stock)}</div><div class="row"><b>${rs(p.price)}</b>
+  <button data-add="${p.id}" ${(cart[p.id]||0) >= p.stock ? "disabled" : ""}>${p.stock < 1 ? "Sold out" : "Add to cart"}</button></div></article>`).join("") || "<p>No products match. Change the search or filters.</p>";
+  const items = Object.entries(cart);
+  $("count").textContent = items.reduce((s,[,n]) => s+n, 0);
+  $("lines").innerHTML = items.map(([id,n]) => { const p = find(id); return `<div class="box">${esc(p.name)}<div class="row">
+  <span><button class="alt" data-less="${id}" aria-label="One less">−</button> ${n} <button class="alt" data-add="${id}" aria-label="One more" ${n >= p.stock ? "disabled" : ""}>+</button></span>
+  <b>${rs(p.price*n)}</b><button class="alt" data-del="${id}">Remove</button></div></div>`; }).join("")
+  + (items.length ? `<p><b>Total: ${rs(items.reduce((s,[id,n]) => s+find(id).price*n, 0))}</b></p>` : "<p>Your cart is empty.</p>");
+  $("order").hidden = !items.length;
+  $("mine").innerHTML = orders.slice().reverse().map(o => `<div class="box"><b>Order #${o.id}</b>: ${esc(o.status)}<br><small>${o.items.map(i => `${i.n} x ${esc(i.name)}`).join(", ")}. ${rs(o.total)}</small></div>`).join("") || "<p>No orders yet.</p>";
+}
+document.addEventListener("click", e => {
+  const {add,less,del,brand:b} = e.target.dataset;
+  if (b !== undefined) { brand = b; render(); return; }
+  if (add) cart[add] = (cart[add]||0)+1; else if (less) cart[less]--; else if (del) delete cart[del]; else return;
+  $("done").textContent = ""; save("cart",cart); render();
+});
+$("order").onsubmit = e => {
+  e.preventDefault(); render();
+  const f = e.target, items = Object.entries(cart).map(([id,n]) => ({id:+id, n, name:find(id).name, price:find(id).price}));
+  if (!items.length) return;
+  items.forEach(i => find(i.id).stock -= i.n);
+  const o = {id:Date.now()%1000000, items, total:items.reduce((s,i) => s+i.n*i.price, 0), name:f.elements.n.value, phone:f.elements.ph.value, address:f.elements.a.value, status:"New"};
+  save("products",products); save("orders",[...orders,o]); cart = {}; save("cart",cart); f.reset(); render();
+  const msg = `Order #${o.id}\n${items.map(i => i.n+" x "+i.name).join("\n")}\nTotal: ${rs(o.total)}\n${o.name}, ${o.phone}, ${o.address}`;
+  $("done").innerHTML = `Order #${o.id} placed. <a target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}">Send it on WhatsApp</a>`;
+};
+$("open").onclick = () => $("dlg").showModal(); $("close").onclick = () => $("dlg").close();
+["q","cat","sort","avail"].forEach(id => $(id).oninput = render);
+addEventListener("storage", render); render();
+</script>
+</body>
+</html>
